@@ -29,8 +29,9 @@
     const o = $("#congrats"), v = o.querySelector("video"), list = sponsors(), half = Math.ceil(list.length / 2);
     o.hidden = false; v.currentTime = 0; v.play().catch(() => {});
     $("#cgLeft").innerHTML = logos(list.slice(0, half)); $("#cgRight").innerHTML = logos(list.slice(half));
-    $("#cgOwner").textContent = ""; $("#cgTeam").textContent = "";
-    let t = type($("#cgHead"), "Congratulations", 500);
+    ["#cgOwner", "#cgTeam", "#cgSeg"].forEach(id => { $(id).textContent = ""; });
+    let t = type($("#cgSeg"), champ.segment ? champ.segment + " Result" : "", 500);
+    t = type($("#cgHead"), "Congratulations", t);
     if (champ.owner) { t = type($("#cgOwner"), champ.owner, t); type($("#cgTeam"), "Owner of " + champ.team, t); }
     else type($("#cgOwner"), champ.team, t);
   }

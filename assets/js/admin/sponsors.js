@@ -10,7 +10,8 @@
 
     rootEl.innerHTML = `${ctx.head("sponsors")}
       <div class="card"><h2>Winner appreciation</h2>
-        <p class="hint">${c ? `Now showing on the public website: <b>${esc(c.team)}</b>` : "Nothing is showing on the public website."}</p>
+        <p class="hint">${c ? `Now showing on the public website: <b>${esc(c.team)}</b> ${esc(c.segment || "")}` : "Nothing is showing on the public website."}</p>
+        <div class="field"><label for="winSeg">Segment</label><input id="winSeg" type="text" maxlength="60" list="segList" placeholder="School Level, College Level…" value="${esc(c && c.segment || "")}"><datalist id="segList"><option value="School Level"><option value="College Level"><option value="University Level"></datalist></div>
         <div class="field"><label for="winTeam">Winner team</label><select id="winTeam"><option value="">Select the winner</option>${groups}</select></div>
         <div class="field"><label for="winOwner">Team owner name</label><input id="winOwner" type="text" maxlength="80" value="${esc(c ? c.owner : "")}"></div>
         <p><button type="button" class="btn btn-primary" id="winShow">Show appreciation</button> <button type="button" class="btn" id="winHide" ${c ? "" : "disabled"}>Hide appreciation</button></p>
@@ -25,9 +26,10 @@
       catch (e) { toast(e.message, "err"); }
     };
     $("#winShow").addEventListener("click", () => {
-      const team = $("#winTeam").value, owner = $("#winOwner").value.trim();
+      const team = $("#winTeam").value, owner = $("#winOwner").value.trim(), segment = $("#winSeg").value.trim();
+      if (!segment) return toast("Choose or type the segment first.", "err");
       if (!team) return toast("Select the winner team first.", "err");
-      save(() => api.saveBranding({ champion: { team, owner, shown_at: Date.now() } }), "Appreciation sent to the public website.");
+      save(() => api.saveBranding({ champion: { segment, team, owner, shown_at: Date.now() } }), "Appreciation sent to the public website.");
     });
     $("#winHide").addEventListener("click", () => save(() => api.saveBranding({ champion: null }), "Appreciation hidden."));
     $("#spFile").addEventListener("change", e => {

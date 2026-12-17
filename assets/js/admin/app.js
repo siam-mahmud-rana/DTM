@@ -29,9 +29,10 @@
     { id: "points", en: "Points Table", bn: "পয়েন্ট টেবিল", ic: "table" },
     { id: "smartboard", en: "Public Smartboard", bn: "পাবলিক স্মার্টবোর্ড", ic: "monitor" },
     { h: "Site · সাইট" },
-    { id: "branding", en: "Branding & Theme", bn: "লোগো ও থিম", ic: "palette" }
+    { id: "branding", en: "Branding & Theme", bn: "লোগো ও থিম", ic: "palette" },
+    { id: "sponsors", en: "Sponsors & Winner", bn: "স্পন্সর ও বিজয়ী", ic: "users" }
   ];
-  const NO_TOUR = new Set(["dashboard", "wizard", "branding"]);
+  const NO_TOUR = new Set(["dashboard", "wizard", "branding", "sponsors"]);
   const TITLES = Object.fromEntries(NAV.filter(n => n.id).map(n => [n.id, n]));
 
   function drawNav(cur) {

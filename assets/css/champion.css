@@ -1,11 +1,10 @@
 .sp{margin:0 1.6rem 1.6rem;padding:1.1rem 1.2rem;border:1px solid var(--line);border-radius:var(--radius)}
 .sp[hidden],.cg[hidden]{display:none}
-.sp header,.sp-tools,.sp-list{display:flex;flex-wrap:wrap;align-items:center;gap:1rem}
+.sp header,.sp-list{display:flex;flex-wrap:wrap;align-items:center;gap:1rem}
 .sp header{justify-content:space-between}
 .sp h2{font-size:1.1rem}
 .sp-list{justify-content:center;padding:1rem 0}
-.sp figure{margin:0;text-align:center;display:grid;gap:.3rem;justify-items:center;font-size:.8rem}
-.sp figure img{height:4rem;max-width:11rem;object-fit:contain}
+.sp-list img{height:4rem;max-width:11rem;object-fit:contain}
 .cg{position:fixed;inset:0;z-index:50;background:#000;display:grid;place-items:center}
 .cg-stage{position:relative;width:min(100vw,177.78vh);aspect-ratio:16/9;container-type:inline-size}
 .cg video{width:100%;height:100%;display:block}

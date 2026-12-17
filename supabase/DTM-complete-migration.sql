@@ -413,3 +413,7 @@ select u.id, u.email, split_part(u.email, '@', 1),
              and not exists (select 1 from public.profiles where role = 'admin') then 'admin' else 'viewer' end
 from auth.users u
 where not exists (select 1 from public.profiles p where p.id = u.id);
+-- Sponsor logos and team owner names (public read, admin write via existing site_branding policies).
+alter table public.site_branding
+  add column if not exists sponsors jsonb not null default '[]'::jsonb,
+  add column if not exists team_owners jsonb not null default '{}'::jsonb;

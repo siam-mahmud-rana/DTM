@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="assets/css/theme.css">
   <link rel="stylesheet" href="assets/css/standings.css">
   <link rel="stylesheet" href="assets/css/display.css">
+  <link rel="stylesheet" href="assets/css/champion.css">
 </head>
 <body class="bd">
   <header class="bd-head">
@@ -19,12 +20,22 @@
     <div class="bd-live"><span class="live" id="liveDot" title="Live"></span><span id="liveTxt">LIVE</span><time id="upd"></time><button class="icon-btn" id="fs" type="button" aria-label="Full screen" title="Full screen (F)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
   </header>
   <main id="board" class="bd-grid" aria-live="polite"><div class="loading"><span class="spinner"></span> লোড হচ্ছে… Loading…</div></main>
+  <section id="sponsors" class="sp" aria-label="Sponsors" hidden></section>
+  <div id="congrats" class="cg" role="dialog" aria-label="Congratulations" hidden>
+    <button id="cgClose" type="button" aria-label="Close">×</button>
+    <div class="cg-stage">
+      <video src="assets/video/congrats.mp4" muted loop playsinline preload="auto"></video>
+      <div class="cg-side" id="cgLeft"></div><div class="cg-side" id="cgRight"></div>
+      <div class="cg-text"><p id="cgHead"></p><p id="cgOwner"></p><p id="cgTeam"></p></div>
+    </div>
+  </div>
   <script src="assets/js/config.js"></script>
   <script src="assets/js/core/logic.js"></script>
   <script src="assets/js/supabase-client.js"></script>
   <script src="assets/js/core/ui.js"></script>
   <script src="assets/js/core/api.js"></script>
   <script src="assets/js/core/render.js"></script>
+  <script src="assets/js/sponsors.js"></script>
   <script src="assets/js/display.js"></script>
 </body>
 </html>

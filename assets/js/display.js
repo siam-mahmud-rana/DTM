@@ -26,7 +26,7 @@
       if (!tid) { const list = await api.listTournaments(); const t = list.find(x => x.status === "active") || list[0]; if (!t) return msg("কোনো টুর্নামেন্ট নেই", "No public tournament yet."); tid = t.id; }
       const d = await api.load(tid, { publicOnly: true });
       if (!d) { stamp(false); return msg("টুর্নামেন্টটি পাওয়া যায়নি", "This tournament does not exist or is private."); }
-      data = d; failing = false; draw(); stamp(true);
+      data = d; failing = false; draw(); stamp(true); await DTM.extras.update(d);
     } catch (e) { console.error(e); failing = true; stamp(false); if (!data) msg("লোড করা যায়নি", esc(e.message)); }
   }
   (async function start() {

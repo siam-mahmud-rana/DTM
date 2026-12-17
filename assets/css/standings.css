@@ -1,0 +1,18 @@
+/* Points tables + knockout rounds (admin Points Table page and public smartboard share these) */
+.group-table{min-width:0}
+.group-title{margin:0 0 8px;font:800 .8rem/1 var(--font-head);letter-spacing:.14em;text-transform:uppercase;color:var(--accent-text)}
+.st{table-layout:fixed;min-width:0}
+.st th.tm{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.st td.num,.st th.num{width:2.6em;padding-left:4px;padding-right:4px;text-align:center}
+.st td.pos,.st th:first-child.num{width:2.2em}
+.st td.pts{font-weight:800;color:var(--accent-text)}
+.groups-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.ko{display:grid;gap:14px}
+.ko-round h4{margin:0 0 8px;font:800 .74rem/1 var(--font-head);letter-spacing:.14em;text-transform:uppercase;color:var(--accent-text)}
+.ko-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:8px}
+.ko-match{border:1px solid var(--line);border-radius:calc(var(--radius) * .5);overflow:hidden;background:var(--hover)}
+.ko-match.bye{opacity:.65}
+.ko-side{display:flex;justify-content:space-between;gap:8px;padding:7px 12px;font-weight:600}
+.ko-side+.ko-side{border-top:1px solid var(--line)}
+.ko-side.win{background:var(--accent-soft);color:var(--accent-text)}
+.ko-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

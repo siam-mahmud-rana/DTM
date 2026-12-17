@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smartboard | Debate Tournament Manager</title>
+  <link rel="icon" href="assets/img/icon.webp" type="image/webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <script src="assets/js/core/theme.js"></script>
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <link rel="stylesheet" href="assets/css/standings.css">
+  <link rel="stylesheet" href="assets/css/display.css">
+</head>
+<body class="bd">
+  <header class="bd-head">
+    <img data-brand-logo src="assets/img/hacdc-logo-on-dark.webp" alt="Logo" width="150" height="73">
+    <div class="bd-title"><div class="bd-main" data-brand-title>DEBATE TOURNAMENT SMARTBOARD</div><div class="bd-sub"><span id="tName"></span><span data-brand-tagline hidden></span></div></div>
+    <div class="bd-live"><span class="live" id="liveDot" title="Live"></span><span id="liveTxt">LIVE</span><time id="upd"></time><button class="icon-btn" id="fs" type="button" aria-label="Full screen" title="Full screen (F)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+  </header>
+  <main id="board" class="bd-grid" aria-live="polite"><div class="loading"><span class="spinner"></span> লোড হচ্ছে… Loading…</div></main>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/core/logic.js"></script>
+  <script src="assets/js/supabase-client.js"></script>
+  <script src="assets/js/core/ui.js"></script>
+  <script src="assets/js/core/api.js"></script>
+  <script src="assets/js/core/render.js"></script>
+  <script src="assets/js/display.js"></script>
+</body>
+</html>

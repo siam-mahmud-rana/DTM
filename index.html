@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in | Debate Tournament Manager</title>
+  <link rel="icon" href="assets/img/icon.webp" type="image/webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <script src="assets/js/core/theme.js"></script>
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <style>
+    .auth{min-height:100vh;display:grid;place-items:center;padding:20px}
+    .auth-card{width:min(440px,100%)}
+    .auth-logo{display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:18px;text-align:center}
+    .auth-logo img{height:84px;width:auto;max-width:240px;object-fit:contain}
+    .auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:18px;padding:4px;border:1px solid var(--line);border-radius:var(--pill);background:var(--field)}
+    .auth-tabs button{border:0;background:transparent;padding:9px;border-radius:var(--pill);font-weight:700}
+    .auth-tabs button[aria-selected=true]{background:var(--accent);color:var(--on-accent)}
+    form{display:grid;gap:14px}
+  </style>
+</head>
+<body>
+  <div class="auth"><div style="width:min(440px,100%)">
+    <div class="card auth-card" id="card">
+      <div class="auth-logo"><img data-brand-logo src="assets/img/hacdc-logo-on-dark.webp" alt="Logo" width="240" height="116"><div><h1 data-brand-name style="font-size:1.25rem">Debate Tournament Manager</h1><small class="muted" data-brand-tagline hidden></small></div></div>
+      <div id="msg"></div>
+      <div class="auth-tabs" role="tablist"><button type="button" role="tab" id="tabIn" aria-selected="true">সাইন ইন / Sign in</button><button type="button" role="tab" id="tabUp" aria-selected="false">নতুন অ্যাকাউন্ট / Sign up</button></div>
+      <form id="form" novalidate>
+        <div class="field" id="nameRow" hidden><label for="fname">নাম / Name</label><input id="fname" type="text" maxlength="120" autocomplete="name"></div>
+        <div class="field"><label for="email">ইমেইল / Email</label><input id="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="pw">পাসওয়ার্ড / Password</label><input id="pw" type="password" minlength="6" autocomplete="current-password" required></div>
+        <button class="btn btn-primary btn-lg" id="go" type="submit">সাইন ইন / Sign in</button>
+      </form>
+      <p class="hint center" style="margin-top:16px" id="hintUp" hidden>প্রথম অ্যাকাউন্টটি স্বয়ংক্রিয়ভাবে Admin হয়। / The first account created becomes the admin.</p>
+      <p class="center" style="margin:18px 0 0"><a href="display.html">📺 পাবলিক স্মার্টবোর্ড দেখুন / View public smartboard</a></p>
+    </div>
+  </div></div>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/supabase-client.js"></script>
+  <script src="assets/js/core/logic.js"></script>
+  <script src="assets/js/core/ui.js"></script>
+  <script src="assets/js/core/api.js"></script>
+  <script>
+  (async function () {
+    const { esc, $, alertBox } = DTM.ui, api = DTM.api; let mode = "in";
+    const say = (t, type) => { $("#msg").innerHTML = t ? alertBox(t, type) : ""; };
+    let r; try { r = await DTM.ready; } catch (e) { say(esc(e.message), "err"); return; }
+    if (!r.configured) { say("Supabase সেট করা হয়নি। <code>assets/js/config.js</code> ফাইলে URL ও anon key দিন। / Supabase is not configured — set the URL and anon key in <code>assets/js/config.js</code>.", "warn"); $("#go").disabled = true; return; }
+    try { const b = await api.getBranding(); DTMTheme.apply(b); } catch (e) { /* defaults */ }
+    if (await api.auth.session()) { location.replace("admin.html"); return; }
+    const setMode = m => { mode = m; $("#tabIn").setAttribute("aria-selected", m === "in"); $("#tabUp").setAttribute("aria-selected", m === "up"); $("#nameRow").hidden = m === "in"; $("#hintUp").hidden = m === "in"; $("#go").textContent = m === "in" ? "সাইন ইন / Sign in" : "অ্যাকাউন্ট তৈরি / Create account"; $("#pw").autocomplete = m === "in" ? "current-password" : "new-password"; say(""); };
+    $("#tabIn").addEventListener("click", () => setMode("in")); $("#tabUp").addEventListener("click", () => setMode("up"));
+    $("#form").addEventListener("submit", async e => {
+      e.preventDefault(); const email = $("#email").value.trim(), pw = $("#pw").value;
+      if (!/^\S+@\S+\.\S+$/.test(email)) return say("সঠিক ইমেইল দিন / Enter a valid email.", "err");
+      if (pw.length < 6) return say("পাসওয়ার্ড কমপক্ষে ৬ অক্ষর / Password must be at least 6 characters.", "err");
+      const btn = $("#go"); btn.disabled = true; say("");
+      try {
+        if (mode === "in") { await api.auth.signIn(email, pw); location.replace("admin.html"); return; }
+        const out = await api.auth.signUp(email, pw, $("#fname").value.trim());
+        if (out.session) { location.replace("admin.html"); return; }
+        say("অ্যাকাউন্ট তৈরি হয়েছে। ইমেইলে পাঠানো লিংকে ক্লিক করে নিশ্চিত করুন, তারপর সাইন ইন করুন। / Account created. Confirm it with the link e-mailed to you, then sign in.", "ok"); setMode("in");
+      } catch (err) { say(esc(err.message), "err"); } finally { btn.disabled = false; }
+    });
+  })();
+  </script>
+</body>
+</html>
